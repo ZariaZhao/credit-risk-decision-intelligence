@@ -1,0 +1,14 @@
+{
+  "recode_keep_all_train_rows": {
+    "n_train": 18000,
+    "n_val": 6000,
+    "val_roc_auc": 0.7773643456106211,
+    "val_brier": 0.1352534145116806
+  },
+  "drop_edu0_and_marriage0_from_train": {
+    "n_train": 17959,
+    "n_val": 6000,
+    "val_roc_auc": 0.7776080938276629,
+    "val_brier": 0.13511937856674194
+  }
+}

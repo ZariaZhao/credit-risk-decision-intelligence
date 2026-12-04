@@ -1,0 +1,914 @@
+{
+  "data": {
+    "n_rows": 30000,
+    "cleaning_rows_affected": {
+      "education_0": 14,
+      "education_5": 280,
+      "education_6": 51,
+      "marriage_0": 54,
+      "rows_with_any_recode": 399,
+      "rows_deleted": 0
+    },
+    "n_train": 18000,
+    "n_val": 6000,
+    "n_test": 6000,
+    "default_rate_train": 0.2212222222222222,
+    "default_rate_val": 0.22116666666666668,
+    "default_rate_test": 0.22116666666666668,
+    "seed": 42,
+    "provenance": {
+      "file_sha256": {
+        "data": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+        "xgb_model": "4c0f2339a15729ab1bae72203afbe9c7f8a412a599272f41efad85ab6e14bc79",
+        "calibrated_model": "b6c5a3283f3ff105a61599ab33b8d9fac453cdfe5b70a4837cb1281d9df470d3"
+      },
+      "run_at_utc": "2026-12-04 01:16:03",
+      "seed": 42,
+      "config": {
+        "model.yaml": {
+          "seed": 42,
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2
+          },
+          "calibration_cv_folds": 5,
+          "threshold_grid": {
+            "start": 0.01,
+            "stop": 0.99,
+            "step": 0.01
+          },
+          "threshold_bootstrap": {
+            "n_resamples": 200
+          }
+        }
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "baselines_val": {
+    "scores": {
+      "dummy_prior": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.22116666666666668,
+        "brier": 0.17225197530864197,
+        "log_loss": 0.5283806202351554
+      },
+      "logistic": {
+        "roc_auc": 0.7257592277205018,
+        "pr_auc": 0.49992660571729636,
+        "brier": 0.14528667337917386,
+        "log_loss": 0.4699197715328543
+      },
+      "xgboost": {
+        "roc_auc": 0.7773643456106211,
+        "pr_auc": 0.5494495397512716,
+        "brier": 0.1352534145116806,
+        "log_loss": 0.43203970789909363
+      }
+    },
+    "selected_model": "xgboost",
+    "selection_rule": "highest validation ROC-AUC among logistic/xgboost",
+    "provenance": {
+      "file_sha256": {
+        "data": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+        "xgb_model": "4c0f2339a15729ab1bae72203afbe9c7f8a412a599272f41efad85ab6e14bc79",
+        "calibrated_model": "b6c5a3283f3ff105a61599ab33b8d9fac453cdfe5b70a4837cb1281d9df470d3"
+      },
+      "run_at_utc": "2026-12-04 01:16:03",
+      "seed": 42,
+      "config": {
+        "model.yaml": {
+          "seed": 42,
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2
+          },
+          "calibration_cv_folds": 5,
+          "threshold_grid": {
+            "start": 0.01,
+            "stop": 0.99,
+            "step": 0.01
+          },
+          "threshold_bootstrap": {
+            "n_resamples": 200
+          }
+        }
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "calibration_val": {
+    "scores": {
+      "uncalibrated": {
+        "roc_auc": 0.7773643456106211,
+        "pr_auc": 0.5494495397512716,
+        "brier": 0.1352534145116806,
+        "log_loss": 0.43203970789909363
+      },
+      "sigmoid": {
+        "roc_auc": 0.783534811970384,
+        "pr_auc": 0.5553802615275989,
+        "brier": 0.13468837660871283,
+        "log_loss": 0.43049126380126684
+      },
+      "isotonic": {
+        "roc_auc": 0.7829162091516126,
+        "pr_auc": 0.5529598047801716,
+        "brier": 0.13409225969719563,
+        "log_loss": 0.4282900244676029
+      }
+    },
+    "reliability_10_quantile_bins": {
+      "uncalibrated": {
+        "mean_predicted": [
+          0.03682719287772973,
+          0.06241833903516332,
+          0.08482708712418874,
+          0.10812472098817429,
+          0.13140548653900624,
+          0.15610709711909293,
+          0.19310072975854078,
+          0.2692699842651685,
+          0.42158782576521237,
+          0.709363167087237
+        ],
+        "fraction_defaulted": [
+          0.06,
+          0.07166666666666667,
+          0.095,
+          0.08166666666666667,
+          0.14166666666666666,
+          0.18,
+          0.19333333333333333,
+          0.275,
+          0.4166666666666667,
+          0.6966666666666667
+        ]
+      },
+      "sigmoid": {
+        "mean_predicted": [
+          0.08509165723098572,
+          0.09619842695850925,
+          0.10722878372376757,
+          0.11783445535066858,
+          0.12918599391838362,
+          0.1429515055100869,
+          0.16806457009197157,
+          0.22753295112973315,
+          0.39012127505486305,
+          0.7187448144548979
+        ],
+        "fraction_defaulted": [
+          0.056666666666666664,
+          0.06333333333333334,
+          0.08833333333333333,
+          0.09166666666666666,
+          0.13166666666666665,
+          0.17333333333333334,
+          0.20666666666666667,
+          0.26,
+          0.435,
+          0.705
+        ]
+      },
+      "isotonic": {
+        "mean_predicted": [
+          0.04398705259514586,
+          0.07251937957356368,
+          0.09385226184468158,
+          0.11541454057910425,
+          0.13459579092566654,
+          0.15768335998058317,
+          0.18646791270360322,
+          0.2569792256897862,
+          0.42132416264867306,
+          0.697109069764615
+        ],
+        "fraction_defaulted": [
+          0.06,
+          0.06,
+          0.08319467554076539,
+          0.1018363939899833,
+          0.13810316139767054,
+          0.165,
+          0.2003338898163606,
+          0.260797342192691,
+          0.43812709030100333,
+          0.705
+        ]
+      }
+    },
+    "chosen": "isotonic",
+    "chosen_rule": "lowest validation Brier",
+    "method": "5-fold cross-fitting inside the training set",
+    "provenance": {
+      "file_sha256": {
+        "data": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+        "xgb_model": "4c0f2339a15729ab1bae72203afbe9c7f8a412a599272f41efad85ab6e14bc79",
+        "calibrated_model": "b6c5a3283f3ff105a61599ab33b8d9fac453cdfe5b70a4837cb1281d9df470d3"
+      },
+      "run_at_utc": "2026-12-04 01:16:03",
+      "seed": 42,
+      "config": {
+        "model.yaml": {
+          "seed": 42,
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2
+          },
+          "calibration_cv_folds": 5,
+          "threshold_grid": {
+            "start": 0.01,
+            "stop": 0.99,
+            "step": 0.01
+          },
+          "threshold_bootstrap": {
+            "n_resamples": 200
+          }
+        }
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "threshold_val": {
+    "label": "ILLUSTRATIVE ASSUMPTION - not real costs",
+    "unit": "arbitrary cost unit",
+    "n_val": 6000,
+    "base": {
+      "c_fp": 1.0,
+      "c_fn": 4.0,
+      "theoretical_t_star": 0.2,
+      "validation_chosen_t": 0.21,
+      "at_validation_chosen": {
+        "threshold": 0.21,
+        "total_cost": 2896.0,
+        "cost_per_account": 0.4826666666666667,
+        "flagged_share": 0.2996666666666667,
+        "precision": 0.4682981090100111,
+        "recall": 0.6345139412207988,
+        "false_positives": 956,
+        "false_negatives": 485
+      },
+      "at_theoretical_t_star": {
+        "threshold": 0.2,
+        "total_cost": 2932.0,
+        "cost_per_account": 0.4886666666666667,
+        "flagged_share": 0.31733333333333336,
+        "precision": 0.4495798319327731,
+        "recall": 0.6450640542577242,
+        "false_positives": 1048,
+        "false_negatives": 471
+      },
+      "at_default_0.5": {
+        "threshold": 0.5,
+        "total_cost": 3665.0,
+        "cost_per_account": 0.6108333333333333,
+        "flagged_share": 0.1145,
+        "precision": 0.6783114992721979,
+        "recall": 0.35116804822908815,
+        "false_positives": 221,
+        "false_negatives": 861
+      },
+      "flag_nobody_cost": 5308.0,
+      "flag_everyone_cost": 4673.0
+    },
+    "bootstrap_chosen_threshold_base": {
+      "p05": 0.16,
+      "p50": 0.21,
+      "p95": 0.22,
+      "n_resamples": 200
+    },
+    "sensitivity": {
+      "2:1": {
+        "c_fp": 1.0,
+        "c_fn": 2.0,
+        "theoretical_t_star": 0.3333333333333333,
+        "validation_chosen_t": 0.3,
+        "at_validation_chosen": {
+          "threshold": 0.3,
+          "total_cost": 1780.0,
+          "cost_per_account": 0.2966666666666667,
+          "flagged_share": 0.21133333333333335,
+          "precision": 0.5630914826498423,
+          "recall": 0.5380557648831952,
+          "false_positives": 554,
+          "false_negatives": 613
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.3333333333333333,
+          "total_cost": 1796.0,
+          "cost_per_account": 0.29933333333333334,
+          "flagged_share": 0.189,
+          "precision": 0.5855379188712522,
+          "recall": 0.5003767897513187,
+          "false_positives": 470,
+          "false_negatives": 663
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 1943.0,
+          "cost_per_account": 0.3238333333333333,
+          "flagged_share": 0.1145,
+          "precision": 0.6783114992721979,
+          "recall": 0.35116804822908815,
+          "false_positives": 221,
+          "false_negatives": 861
+        },
+        "flag_nobody_cost": 2654.0,
+        "flag_everyone_cost": 4673.0
+      },
+      "4:1": {
+        "c_fp": 1.0,
+        "c_fn": 4.0,
+        "theoretical_t_star": 0.2,
+        "validation_chosen_t": 0.21,
+        "at_validation_chosen": {
+          "threshold": 0.21,
+          "total_cost": 2896.0,
+          "cost_per_account": 0.4826666666666667,
+          "flagged_share": 0.2996666666666667,
+          "precision": 0.4682981090100111,
+          "recall": 0.6345139412207988,
+          "false_positives": 956,
+          "false_negatives": 485
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.2,
+          "total_cost": 2932.0,
+          "cost_per_account": 0.4886666666666667,
+          "flagged_share": 0.31733333333333336,
+          "precision": 0.4495798319327731,
+          "recall": 0.6450640542577242,
+          "false_positives": 1048,
+          "false_negatives": 471
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 3665.0,
+          "cost_per_account": 0.6108333333333333,
+          "flagged_share": 0.1145,
+          "precision": 0.6783114992721979,
+          "recall": 0.35116804822908815,
+          "false_positives": 221,
+          "false_negatives": 861
+        },
+        "flag_nobody_cost": 5308.0,
+        "flag_everyone_cost": 4673.0
+      },
+      "6:1": {
+        "c_fp": 1.0,
+        "c_fn": 6.0,
+        "theoretical_t_star": 0.14285714285714285,
+        "validation_chosen_t": 0.14,
+        "at_validation_chosen": {
+          "threshold": 0.14,
+          "total_cost": 3499.0,
+          "cost_per_account": 0.5831666666666667,
+          "flagged_share": 0.5208333333333334,
+          "precision": 0.34688,
+          "recall": 0.8168801808590807,
+          "false_positives": 2041,
+          "false_negatives": 243
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.14285714285714285,
+          "total_cost": 3537.0,
+          "cost_per_account": 0.5895,
+          "flagged_share": 0.5085,
+          "precision": 0.3500491642084562,
+          "recall": 0.8048229088168802,
+          "false_positives": 1983,
+          "false_negatives": 259
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 5387.0,
+          "cost_per_account": 0.8978333333333334,
+          "flagged_share": 0.1145,
+          "precision": 0.6783114992721979,
+          "recall": 0.35116804822908815,
+          "false_positives": 221,
+          "false_negatives": 861
+        },
+        "flag_nobody_cost": 7962.0,
+        "flag_everyone_cost": 4673.0
+      },
+      "8:1": {
+        "c_fp": 1.0,
+        "c_fn": 8.0,
+        "theoretical_t_star": 0.1111111111111111,
+        "validation_chosen_t": 0.12,
+        "at_validation_chosen": {
+          "threshold": 0.12,
+          "total_cost": 3871.0,
+          "cost_per_account": 0.6451666666666667,
+          "flagged_share": 0.6278333333333334,
+          "precision": 0.3100610565436687,
+          "recall": 0.880180859080633,
+          "false_positives": 2599,
+          "false_negatives": 159
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.1111111111111111,
+          "total_cost": 3930.0,
+          "cost_per_account": 0.655,
+          "flagged_share": 0.6721666666666667,
+          "precision": 0.29531366228613937,
+          "recall": 0.8975131876412962,
+          "false_positives": 2842,
+          "false_negatives": 136
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 7109.0,
+          "cost_per_account": 1.1848333333333334,
+          "flagged_share": 0.1145,
+          "precision": 0.6783114992721979,
+          "recall": 0.35116804822908815,
+          "false_positives": 221,
+          "false_negatives": 861
+        },
+        "flag_nobody_cost": 10616.0,
+        "flag_everyone_cost": 4673.0
+      }
+    },
+    "notes": [
+      "Cost at the validation-chosen threshold is in-sample on validation (optimistic).",
+      "Theoretical t* assumes calibrated probabilities, fixed per-error costs and a binary decision.",
+      "Agreement between t* and the chosen threshold does not validate the cost assumptions."
+    ],
+    "provenance": {
+      "file_sha256": {
+        "val_scores": "aea70f8fe3a4342a9297d298c8c8d17f821a1d42f50752951a98c4950a13646e",
+        "costs_yaml": "68d21e6d19568b751742520728f22449eb2b4598ffb77cdff2beb4089f8c37a4"
+      },
+      "run_at_utc": "2026-12-04 01:16:12",
+      "seed": 42,
+      "config": {
+        "costs.yaml": {
+          "label": "ILLUSTRATIVE ASSUMPTION - not real costs",
+          "unit": "arbitrary cost unit",
+          "base": {
+            "c_fp": 1.0,
+            "c_fn": 4.0
+          },
+          "sensitivity_ratios_fn_to_fp": [
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "model.yaml": {
+          "seed": 42,
+          "split": {
+            "train": 0.6,
+            "val": 0.2,
+            "test": 0.2
+          },
+          "calibration_cv_folds": 5,
+          "threshold_grid": {
+            "start": 0.01,
+            "stop": 0.99,
+            "step": 0.01
+          },
+          "threshold_bootstrap": {
+            "n_resamples": 200
+          }
+        }
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "fairness_val": {
+    "by_group": {
+      "Female": {
+        "count": 3615.0,
+        "selection_rate": 0.2802213001,
+        "false_positive_rate": 0.1920552677,
+        "false_negative_rate": 0.3652777778,
+        "recall": 0.6347222222,
+        "precision": 0.4511352419
+      },
+      "Male": {
+        "count": 2385.0,
+        "selection_rate": 0.3291404612,
+        "false_positive_rate": 0.2249718785,
+        "false_negative_rate": 0.3657331137,
+        "recall": 0.6342668863,
+        "precision": 0.4904458599
+      }
+    },
+    "max_difference": {
+      "count": 1230.0,
+      "selection_rate": 0.0489191611,
+      "false_positive_rate": 0.0329166108,
+      "false_negative_rate": 0.0004553359,
+      "recall": 0.0004553359,
+      "precision": 0.039310618
+    },
+    "threshold": 0.21,
+    "split": "validation",
+    "provenance": {
+      "file_sha256": {
+        "calibrated_model": "b6c5a3283f3ff105a61599ab33b8d9fac453cdfe5b70a4837cb1281d9df470d3"
+      },
+      "run_at_utc": "2026-12-04 01:16:40",
+      "seed": 42,
+      "config": {
+        "threshold": 0.21
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "shap_gender": {
+    "share_of_mean_abs_shap": 0.010291405022144318,
+    "n_samples": 500,
+    "seed": 42,
+    "split": "validation",
+    "provenance": {
+      "file_sha256": {
+        "xgb_model": "4c0f2339a15729ab1bae72203afbe9c7f8a412a599272f41efad85ab6e14bc79"
+      },
+      "run_at_utc": "2026-12-04 01:16:44",
+      "seed": 42,
+      "config": {
+        "sample_size": 500
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "test_final": {
+    "evaluated_once": true,
+    "clean_holdout": true,
+    "clean_holdout_note": "No earlier lock was archived.",
+    "n_test": 6000,
+    "default_rate_test": 0.22116666666666668,
+    "scores": {
+      "roc_auc": 0.7775392347547706,
+      "pr_auc": 0.5548220134743875,
+      "brier": 0.13545869098097435,
+      "log_loss": 0.43155750775760543
+    },
+    "scores_ci95_bootstrap": {
+      "roc_auc": [
+        0.7628528930054396,
+        0.792745050712485
+      ],
+      "brier": [
+        0.12985405523166083,
+        0.14097274953701466
+      ]
+    },
+    "validation_scores_same_model": {
+      "roc_auc": 0.7829162091516126,
+      "pr_auc": 0.5529598047801716,
+      "brier": 0.13409225969719563,
+      "log_loss": 0.4282900244676029
+    },
+    "mean_predicted_vs_observed": {
+      "mean_predicted": 0.2211521161175022,
+      "observed_default_rate": 0.22116666666666668
+    },
+    "reliability_10_quantile_bins": {
+      "mean_predicted": [
+        0.045877931999042644,
+        0.07379746692419392,
+        0.09420610897597516,
+        0.11678064957456831,
+        0.13633335608656053,
+        0.1598889963732514,
+        0.18778474669779358,
+        0.25932177968571574,
+        0.42644412210583693,
+        0.7114918265541398
+      ],
+      "fraction_defaulted": [
+        0.051666666666666666,
+        0.0632279534109817,
+        0.07846410684474124,
+        0.12807881773399016,
+        0.15345699831365936,
+        0.17224080267558528,
+        0.16166666666666665,
+        0.29833333333333334,
+        0.415,
+        0.69
+      ]
+    },
+    "base_scenario_cost_per_account_ci95_bootstrap": [
+      0.4569958333333333,
+      0.5126708333333334
+    ],
+    "scenarios": {
+      "base": {
+        "c_fp": 1.0,
+        "c_fn": 4.0,
+        "theoretical_t_star": 0.2,
+        "validation_chosen_t": 0.21,
+        "at_validation_chosen": {
+          "threshold": 0.21,
+          "total_cost": 2906.0,
+          "cost_per_account": 0.48433333333333334,
+          "flagged_share": 0.303,
+          "precision": 0.46424642464246424,
+          "recall": 0.6360211002260738,
+          "false_positives": 974,
+          "false_negatives": 483
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.2,
+          "total_cost": 2945.0,
+          "cost_per_account": 0.49083333333333334,
+          "flagged_share": 0.31783333333333336,
+          "precision": 0.44782380702674357,
+          "recall": 0.6435568952524491,
+          "false_positives": 1053,
+          "false_negatives": 473
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 3662.0,
+          "cost_per_account": 0.6103333333333333,
+          "flagged_share": 0.119,
+          "precision": 0.6610644257703081,
+          "recall": 0.3556895252449133,
+          "false_positives": 242,
+          "false_negatives": 855
+        },
+        "flag_nobody_cost_per_account": 0.8846666666666667
+      },
+      "2:1": {
+        "c_fp": 1.0,
+        "c_fn": 2.0,
+        "theoretical_t_star": 0.3333333333333333,
+        "validation_chosen_t": 0.3,
+        "at_validation_chosen": {
+          "threshold": 0.3,
+          "total_cost": 1842.0,
+          "cost_per_account": 0.307,
+          "flagged_share": 0.21816666666666668,
+          "precision": 0.5401069518716578,
+          "recall": 0.5327807083647325,
+          "false_positives": 602,
+          "false_negatives": 620
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.3333333333333333,
+          "total_cost": 1872.0,
+          "cost_per_account": 0.312,
+          "flagged_share": 0.19466666666666665,
+          "precision": 0.5565068493150684,
+          "recall": 0.4898266767143934,
+          "false_positives": 518,
+          "false_negatives": 677
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 1952.0,
+          "cost_per_account": 0.3253333333333333,
+          "flagged_share": 0.119,
+          "precision": 0.6610644257703081,
+          "recall": 0.3556895252449133,
+          "false_positives": 242,
+          "false_negatives": 855
+        },
+        "flag_nobody_cost_per_account": 0.44233333333333336
+      },
+      "4:1": {
+        "c_fp": 1.0,
+        "c_fn": 4.0,
+        "theoretical_t_star": 0.2,
+        "validation_chosen_t": 0.21,
+        "at_validation_chosen": {
+          "threshold": 0.21,
+          "total_cost": 2906.0,
+          "cost_per_account": 0.48433333333333334,
+          "flagged_share": 0.303,
+          "precision": 0.46424642464246424,
+          "recall": 0.6360211002260738,
+          "false_positives": 974,
+          "false_negatives": 483
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.2,
+          "total_cost": 2945.0,
+          "cost_per_account": 0.49083333333333334,
+          "flagged_share": 0.31783333333333336,
+          "precision": 0.44782380702674357,
+          "recall": 0.6435568952524491,
+          "false_positives": 1053,
+          "false_negatives": 473
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 3662.0,
+          "cost_per_account": 0.6103333333333333,
+          "flagged_share": 0.119,
+          "precision": 0.6610644257703081,
+          "recall": 0.3556895252449133,
+          "false_positives": 242,
+          "false_negatives": 855
+        },
+        "flag_nobody_cost_per_account": 0.8846666666666667
+      },
+      "6:1": {
+        "c_fp": 1.0,
+        "c_fn": 6.0,
+        "theoretical_t_star": 0.14285714285714285,
+        "validation_chosen_t": 0.14,
+        "at_validation_chosen": {
+          "threshold": 0.14,
+          "total_cost": 3652.0,
+          "cost_per_account": 0.6086666666666667,
+          "flagged_share": 0.53,
+          "precision": 0.33647798742138363,
+          "recall": 0.8063300678221552,
+          "false_positives": 2110,
+          "false_negatives": 257
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.14285714285714285,
+          "total_cost": 3665.0,
+          "cost_per_account": 0.6108333333333333,
+          "flagged_share": 0.5193333333333333,
+          "precision": 0.33985879332477537,
+          "recall": 0.7980406932931424,
+          "false_positives": 2057,
+          "false_negatives": 268
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 5372.0,
+          "cost_per_account": 0.8953333333333333,
+          "flagged_share": 0.119,
+          "precision": 0.6610644257703081,
+          "recall": 0.3556895252449133,
+          "false_positives": 242,
+          "false_negatives": 855
+        },
+        "flag_nobody_cost_per_account": 1.327
+      },
+      "8:1": {
+        "c_fp": 1.0,
+        "c_fn": 8.0,
+        "theoretical_t_star": 0.1111111111111111,
+        "validation_chosen_t": 0.12,
+        "at_validation_chosen": {
+          "threshold": 0.12,
+          "total_cost": 3939.0,
+          "cost_per_account": 0.6565,
+          "flagged_share": 0.6346666666666667,
+          "precision": 0.30593487394957986,
+          "recall": 0.8779201205727204,
+          "false_positives": 2643,
+          "false_negatives": 162
+        },
+        "at_theoretical_t_star": {
+          "threshold": 0.1111111111111111,
+          "total_cost": 3948.0,
+          "cost_per_account": 0.658,
+          "flagged_share": 0.6796666666666666,
+          "precision": 0.2927905836194213,
+          "recall": 0.8997739261492087,
+          "false_positives": 2884,
+          "false_negatives": 133
+        },
+        "at_default_0.5": {
+          "threshold": 0.5,
+          "total_cost": 7082.0,
+          "cost_per_account": 1.1803333333333332,
+          "flagged_share": 0.119,
+          "precision": 0.6610644257703081,
+          "recall": 0.3556895252449133,
+          "false_positives": 242,
+          "false_negatives": 855
+        },
+        "flag_nobody_cost_per_account": 1.7693333333333334
+      }
+    },
+    "fairness_at_base_threshold": {
+      "by_group": {
+        "Female": {
+          "count": 3598.0,
+          "selection_rate": 0.2882156754,
+          "false_positive_rate": 0.1949152542,
+          "false_negative_rate": 0.3668407311,
+          "recall": 0.6331592689,
+          "precision": 0.4676952748
+        },
+        "Male": {
+          "count": 2402.0,
+          "selection_rate": 0.3251457119,
+          "false_positive_rate": 0.2292232482,
+          "false_negative_rate": 0.3600713012,
+          "recall": 0.6399286988,
+          "precision": 0.4596670935
+        }
+      },
+      "max_difference": {
+        "count": 1196.0,
+        "selection_rate": 0.0369300365,
+        "false_positive_rate": 0.034307994,
+        "false_negative_rate": 0.0067694298,
+        "recall": 0.0067694298,
+        "precision": 0.0080281814
+      },
+      "threshold": 0.21
+    },
+    "notes": [
+      "Costs are ILLUSTRATIVE units, not real costs.",
+      "Thresholds were chosen on validation; nothing was re-tuned after seeing test results.",
+      "Fairness numbers are descriptive point estimates, not a compliance conclusion."
+    ],
+    "provenance": {
+      "file_sha256": {
+        "data": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+        "calibrated_model": "b6c5a3283f3ff105a61599ab33b8d9fac453cdfe5b70a4837cb1281d9df470d3",
+        "lock": "6bb7086cfd99a8ed5a6f3855d0420e4ae61f25acc21c443213524faf4952e4b7"
+      },
+      "run_at_utc": "2026-12-04 01:17:23",
+      "seed": 42,
+      "config": {
+        "locked": {
+          "base": {
+            "c_fp": 1.0,
+            "c_fn": 4.0,
+            "theoretical_t_star": 0.2,
+            "validation_chosen_t": 0.21
+          },
+          "2:1": {
+            "c_fp": 1.0,
+            "c_fn": 2.0,
+            "theoretical_t_star": 0.3333333333333333,
+            "validation_chosen_t": 0.3
+          },
+          "4:1": {
+            "c_fp": 1.0,
+            "c_fn": 4.0,
+            "theoretical_t_star": 0.2,
+            "validation_chosen_t": 0.21
+          },
+          "6:1": {
+            "c_fp": 1.0,
+            "c_fn": 6.0,
+            "theoretical_t_star": 0.14285714285714285,
+            "validation_chosen_t": 0.14
+          },
+          "8:1": {
+            "c_fp": 1.0,
+            "c_fn": 8.0,
+            "theoretical_t_star": 0.1111111111111111,
+            "validation_chosen_t": 0.12
+          }
+        }
+      },
+      "versions": {
+        "python": "3.13.18",
+        "numpy": "2.5.3",
+        "pandas": "3.0.5",
+        "sklearn": "1.9.1",
+        "xgboost": "3.4.1"
+      }
+    }
+  }
+}

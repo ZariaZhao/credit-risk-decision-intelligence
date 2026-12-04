@@ -1,0 +1,12 @@
+# Python >= 3.12 required (numpy 2.5 / xgboost 3.4 / shap 0.54). Pinned from the verified run.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+fairlearn==0.15.0
+streamlit==1.68.0
+joblib==1.6.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+pytest==9.1.1

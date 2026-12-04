@@ -1,0 +1,9 @@
+# ILLUSTRATIVE cost assumptions, in ARBITRARY cost units.
+# These are modelling assumptions chosen by the project author for a demonstration.
+# They are NOT observed financial costs and NOT AGL operating costs.
+label: "ILLUSTRATIVE ASSUMPTION - not real costs"
+unit: "arbitrary cost unit"
+base:
+  c_fp: 1.0   # cost of flagging an account that would NOT have defaulted
+  c_fn: 4.0   # cost of failing to flag an account that DOES default
+sensitivity_ratios_fn_to_fp: [2, 4, 6, 8]   # C_FN : C_FP, with C_FP held at base c_fp

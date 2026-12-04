@@ -1,0 +1,59 @@
+{
+  "locked_at_utc": "2026-12-04 01:17:21",
+  "selected_model": "xgboost",
+  "calibration_method": "isotonic",
+  "thresholds_chosen_on_validation": {
+    "base": {
+      "c_fp": 1.0,
+      "c_fn": 4.0,
+      "theoretical_t_star": 0.2,
+      "validation_chosen_t": 0.21
+    },
+    "2:1": {
+      "c_fp": 1.0,
+      "c_fn": 2.0,
+      "theoretical_t_star": 0.3333333333333333,
+      "validation_chosen_t": 0.3
+    },
+    "4:1": {
+      "c_fp": 1.0,
+      "c_fn": 4.0,
+      "theoretical_t_star": 0.2,
+      "validation_chosen_t": 0.21
+    },
+    "6:1": {
+      "c_fp": 1.0,
+      "c_fn": 6.0,
+      "theoretical_t_star": 0.14285714285714285,
+      "validation_chosen_t": 0.14
+    },
+    "8:1": {
+      "c_fp": 1.0,
+      "c_fn": 8.0,
+      "theoretical_t_star": 0.1111111111111111,
+      "validation_chosen_t": 0.12
+    }
+  },
+  "cost_assumptions": {
+    "label": "ILLUSTRATIVE ASSUMPTION - not real costs",
+    "unit": "arbitrary cost unit",
+    "base": {
+      "c_fp": 1.0,
+      "c_fn": 4.0
+    },
+    "sensitivity_ratios_fn_to_fp": [
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "file_sha256": {
+    "data": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+    "xgb_model": "4c0f2339a15729ab1bae72203afbe9c7f8a412a599272f41efad85ab6e14bc79",
+    "calibrated_model": "b6c5a3283f3ff105a61599ab33b8d9fac453cdfe5b70a4837cb1281d9df470d3",
+    "costs_yaml": "68d21e6d19568b751742520728f22449eb2b4598ffb77cdff2beb4089f8c37a4",
+    "model_yaml": "f1d854fc895c30b0ebc73d03032f6715ffdec9b7b6c1040db7ef438565169cbe"
+  },
+  "earlier_archived_locks": []
+}

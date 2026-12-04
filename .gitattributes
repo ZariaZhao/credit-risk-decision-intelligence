@@ -1,0 +1,5 @@
+*.csv binary
+*.joblib binary
+*.png binary
+*.html -text
+* text=auto
